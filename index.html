@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="FD Advisor — Your multilingual Fixed Deposit guide. Compare rates, calculate returns, and book FDs in Hindi, English, Bengali & Bhojpuri."/>
+<meta property="og:title" content="FD Advisor — Fixed Deposit Guide in Your Language"/>
+<meta property="og:description" content="Compare FD rates, calculate returns, understand jargon — all in Hindi, English, Bengali & Bhojpuri. Your simple FD advisor."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://via.placeholder.com/1200x630/D4521A/ffffff?text=FD+Advisor"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<title>FD Advisor — Fixed Deposit Guide | हिन्दी · English · বাংলা · भोजपुरी</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23D4521A'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>₹</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="lang-en">
+
+<!-- ═══════════ SPLASH SCREEN ═══════════ -->
+<div class="splash" id="splashScreen">
+  <div class="splash-content">
+    <div class="splash-icon">₹</div>
+    <div class="splash-title">FD <span>Advisor</span></div>
+    <div class="splash-sub">Your Multilingual FD Guide</div>
+    <div class="splash-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<!-- ═══════════ LANGUAGE BACKDROP ═══════════ -->
+<div class="lang-backdrop" id="langBackdrop"></div>
+
+<!-- ═══════════ AI ASSISTANT BACKDROP ═══════════ -->
+<div class="ai-backdrop" id="aiBackdrop"></div>
+
+<!-- ═══════════ FLOATING LANGUAGE TOGGLE (FAB) ═══════════ -->
+<div class="lang-fab-ring"></div>
+<div class="lang-fab">
+  <!-- Fan-up options (English first → Bhojpuri last = bottom to top) -->
+  <div class="lang-fab-menu" id="fabMenu">
+    <div class="lang-fab-option" data-lang="bh" onclick="selectLang('bh')">
+      <span class="lang-flag">🏵️</span>
+      <span class="lang-name">Bhojpuri</span>
+      <span class="lang-native">भोजपुरी</span>
+    </div>
+    <div class="lang-fab-option" data-lang="bn" onclick="selectLang('bn')">
+      <span class="lang-flag">🌺</span>
+      <span class="lang-name">Bengali</span>
+      <span class="lang-native">বাংলা</span>
+    </div>
+    <div class="lang-fab-option" data-lang="hi" onclick="selectLang('hi')">
+      <span class="lang-flag">🇮🇳</span>
+      <span class="lang-name">Hindi</span>
+      <span class="lang-native">हिन्दी</span>
+    </div>
+    <div class="lang-fab-option" data-lang="en" onclick="selectLang('en')">
+      <span class="lang-flag">🌐</span>
+      <span class="lang-name">English</span>
+      <span class="lang-native">EN</span>
+    </div>
+  </div>
+
+  <!-- Main trigger -->
+  <button class="lang-fab-trigger" id="fabTrigger" onclick="toggleFab()" title="Change Language">
+    🌐
+  </button>
+</div>
+
+<!-- ═══════════ FLOATING AI ASSISTANT (FAB - Left) ═══════════ -->
+<div class="ai-fab-ring"></div>
+<div class="ai-fab">
+  <!-- AI Chat Popup -->
+  <div class="ai-chat-popup" id="aiChatPopup">
+    <div class="ai-chat-header">
+      <div class="ai-chat-header-left">
+        <div class="ai-chat-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/><circle cx="12" cy="6" r="1" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <div class="ai-chat-hname" data-key="ai-chat-name">FD AI सहायक</div>
+          <div class="ai-chat-hstatus" data-key="ai-chat-status">ऑनलाइन — तुरंत जवाब</div>
+        </div>
+      </div>
+      <button class="ai-chat-close" onclick="toggleAiFab()" title="Close">✕</button>
+    </div>
+
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="msg bot">
+        <div class="msg-icon">🤖</div>
+        <div class="msg-bubble" data-key="ai-chat-init">
+          नमस्ते! 🙏 मैं आपका AI FD सहायक हूं। Fixed Deposit के बारे में कोई भी सवाल पूछें — मैं आपकी भाषा में जवाब दूंगा!
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-quick-questions">
+      <button class="ai-quick-q" data-key="ai-qq1" onclick="sendAiQuick('ai-qq1')">FD क्या है?</button>
+      <button class="ai-quick-q" data-key="ai-qq2" onclick="sendAiQuick('ai-qq2')">सबसे अच्छा बैंक?</button>
+      <button class="ai-quick-q" data-key="ai-qq3" onclick="sendAiQuick('ai-qq3')">₹1 लाख पर कितना मिलेगा?</button>
+    </div>
+
+    <div class="ai-chat-input-bar">
+      <button class="ai-voice-btn" id="aiVoiceBtn" onclick="startVoiceInput()" title="Voice Input">🎤</button>
+      <input type="text" id="aiChatInput"
+        data-key="ai-chat-ph"
+        placeholder="अपना सवाल पूछें..."
+        onkeydown="if(event.key==='Enter')sendAiMessage()"/>
+      <button class="ai-chat-send" onclick="sendAiMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- Main AI trigger -->
+  <button class="ai-fab-trigger" id="aiFabTrigger" onclick="toggleAiFab()" title="AI Assistant">
+    <span class="ai-fab-icon">🤖</span>
+    <span class="ai-fab-label" data-key="ai-fab-label">AI सहायक</span>
+  </button>
+</div>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">₹</div>
+    <div class="nav-logo-text">FD <span>Advisor</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#jargon"       data-key="nav-jargon">जार्गन समझें</a></li>
+    <li><a href="#whyfd"        data-key="nav-whyfd">FD क्यों?</a></li>
+    <li><a href="#calculator"   data-key="nav-calc">कैलकुलेटर</a></li>
+    <li><a href="#banks"        data-key="nav-banks">बैंक दरें</a></li>
+
+    <li><a href="#faq"          data-key="nav-faq">FAQ</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="nav-dark-toggle" id="darkToggle" onclick="toggleDark()" title="Toggle Dark Mode">🌙</button>
+    <button class="nav-lang-pill" id="navLangPill" onclick="toggleFab()">🇮🇳 HI</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+
+  <div class="hero-badge" data-key="hero-badge">🇮🇳 भारत का पहला बहुभाषी FD सलाहकार</div>
+
+  <h1 data-key="hero-h1">
+    <span class="accent">Fixed Deposit</span> समझें — <span class="gold">अपनी भाषा में</span>
+  </h1>
+
+  <p class="hero-sub" data-key="hero-sub">
+    "7.25% p.a. — 12M tenor — Cumulative" जैसे शब्द देखकर घबराएं नहीं। हम आपको FD की हर बात सरल भाषा में समझाएंगे।
+  </p>
+
+  <div class="hero-tagline" data-key="hero-tagline">
+    "Sirf paise bachana nahi, unhe badhana bhi zaroori hai"
+  </div>
+
+  <div class="hero-rate-card">
+    <div class="hero-rate-label" data-key="hero-rate-label">उदाहरण — एक सामान्य FD ऑफर</div>
+    <div class="rate-display">
+      <div class="rate-num" id="heroRateNum" data-target="7.25">0</div>
+      <div class="rate-unit">% p.a.</div>
+    </div>
+    <div class="rate-meta">
+      <div class="rate-meta-item" data-key="hero-bank">🏦 आपका बैंक</div>
+      <div class="rate-meta-item" data-key="hero-tenor">📅 12 महीने</div>
+      <div class="rate-meta-item" data-key="hero-insured">✅ DICGC बीमित</div>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#jargon"     class="btn-primary"    data-key="hero-cta1">जार्गन समझें →</a>
+    <a href="#calculator" class="btn-secondary"   data-key="hero-cta2">रिटर्न कैलकुलेट करें</a>
+  </div>
+</section>
+
+<!-- ═══════════ QUICK ACTIONS BAR ═══════════ -->
+<section class="quick-actions">
+  <div class="section-inner">
+    <h2 class="qa-heading" data-key="qa-heading">What would you like to do?</h2>
+    <div class="qa-grid">
+      <a href="#calculator" class="qa-card">
+        <div class="qa-icon">🧮</div>
+        <div class="qa-label" data-key="qa-calc">Calculate Returns</div>
+      </a>
+      <div class="qa-card" onclick="openBookingModal()">
+        <div class="qa-icon">🚀</div>
+        <div class="qa-label" data-key="qa-book">Book an FD</div>
+      </div>
+      <a href="#recommend" class="qa-card">
+        <div class="qa-icon">🎯</div>
+        <div class="qa-label" data-key="qa-recommend">Get FD Advice</div>
+      </a>
+      <a href="#tracker" class="qa-card">
+        <div class="qa-icon">📊</div>
+        <div class="qa-label" data-key="qa-track">Track My FD</div>
+      </a>
+      <a href="#banks" class="qa-card">
+        <div class="qa-icon">🏦</div>
+        <div class="qa-label" data-key="qa-compare">Compare Banks</div>
+      </a>
+      <div class="qa-card" onclick="toggleAiFab()">
+        <div class="qa-icon">🤖</div>
+        <div class="qa-label" data-key="qa-ai">Ask AI Assistant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GOAL-BASED RECOMMENDER ═══════════ -->
+<section id="recommend" class="recommend-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="rec-tag">🎯 FD For You</div>
+    <h2 class="section-title" data-key="rec-title">Choose the Right FD for Your Goal</h2>
+    <p class="section-desc" data-key="rec-desc">Select your goal, amount and duration — we'll suggest the best FD for you.</p>
+
+    <div class="rec-flow">
+      <!-- Step 1: Goal -->
+      <div class="rec-step" id="recStep1">
+        <div class="rec-step-label" data-key="rec-goal-label">🎯 What is your goal?</div>
+        <div class="rec-goals">
+          <button class="rec-goal-chip" onclick="selectGoal(this,'emergency')" data-key="rec-g1">🚨 Emergency Fund</button>
+          <button class="rec-goal-chip" onclick="selectGoal(this,'marriage')" data-key="rec-g2">💒 Marriage</button>
+          <button class="rec-goal-chip" onclick="selectGoal(this,'education')" data-key="rec-g3">🎓 Education</button>
+          <button class="rec-goal-chip" onclick="selectGoal(this,'tax')" data-key="rec-g4">🏦 Tax Saving</button>
+          <button class="rec-goal-chip" onclick="selectGoal(this,'wealth')" data-key="rec-g5">📈 Wealth Growth</button>
+        </div>
+      </div>
+      <!-- Step 2: Amount -->
+      <div class="rec-step">
+        <div class="rec-step-label" data-key="rec-amt-label">💰 How much to invest?</div>
+        <div class="range-wrap">
+          <input type="range" id="recAmount" min="10000" max="2500000" value="100000" step="10000" oninput="updateRecAmount()"/>
+          <div class="range-labels"><span>₹10K</span><span class="range-val" id="recAmtVal">₹1,00,000</span><span>₹25L</span></div>
+        </div>
+      </div>
+      <!-- Step 3: Duration -->
+      <div class="rec-step">
+        <div class="rec-step-label" data-key="rec-dur-label">⏳ For how long?</div>
+        <div class="rec-durations">
+          <button class="rec-dur-chip" onclick="selectDur(this,'6')" data-key="rec-d1">6 Months</button>
+          <button class="rec-dur-chip active" onclick="selectDur(this,'12')" data-key="rec-d2">1 Year</button>
+          <button class="rec-dur-chip" onclick="selectDur(this,'24')" data-key="rec-d3">2 Years</button>
+          <button class="rec-dur-chip" onclick="selectDur(this,'36')" data-key="rec-d4">3 Years</button>
+          <button class="rec-dur-chip" onclick="selectDur(this,'60')" data-key="rec-d5">5 Years</button>
+        </div>
+      </div>
+      <button class="btn-primary rec-cta" onclick="getRecommendation()" data-key="rec-cta">Show My FD Recommendation →</button>
+    </div>
+
+    <!-- Result Card (hidden initially) -->
+    <div class="rec-result" id="recResult" style="display:none">
+      <div class="rec-result-icon" id="recResIcon">🎯</div>
+      <div class="rec-result-title" id="recResTitle"></div>
+      <div class="rec-result-body" id="recResBody"></div>
+      <div class="rec-result-numbers">
+        <div class="rec-res-item"><div class="rec-res-label" data-key="rec-invest">Investment</div><div class="rec-res-val" id="recResAmt"></div></div>
+        <div class="rec-res-item"><div class="rec-res-label" data-key="rec-returns">Est. Returns</div><div class="rec-res-val earned" id="recResReturn"></div></div>
+        <div class="rec-res-item"><div class="rec-res-label" data-key="rec-duration">Duration</div><div class="rec-res-val" id="recResDur"></div></div>
+        <div class="rec-res-item"><div class="rec-res-label" data-key="rec-tip">Tip</div><div class="rec-res-val tip" id="recResTip"></div></div>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('recResult').style.display='none'" data-key="rec-again">🔄 Choose Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ JARGON EXPLAINER ═══════════ -->
+<section id="jargon">
+  <div class="section-inner">
+    <div class="section-tag" data-key="jargon-tag">जार्गन बस्टर</div>
+    <h2 class="section-title" data-key="jargon-title">बैंकिंग शब्द — सरल भाषा में</h2>
+    <p class="section-desc"  data-key="jargon-desc">FD के ऑफर में दिखने वाले मुश्किल अंग्रेजी शब्दों का मतलब अब आपकी भाषा में।</p>
+
+    <div class="jargon-grid">
+
+      <div class="jargon-card">
+        <div class="jargon-badge">📌 TERM 1</div>
+        <div class="jargon-word">p.a. &nbsp;—&nbsp; Per Annum</div>
+        <div class="jargon-plain" data-key="j1-plain">
+          <span class="hl">प्रति वर्ष</span> — एक साल में आपको कितना ब्याज मिलेगा।
+        </div>
+      </div>
+
+      <div class="jargon-card">
+        <div class="jargon-badge">📌 TERM 2</div>
+        <div class="jargon-word">Tenor &nbsp;/&nbsp; Tenure</div>
+        <div class="jargon-plain" data-key="j2-plain">
+          <span class="hl">अवधि</span> — कितने समय के लिए FD।
+        </div>
+      </div>
+
+      <div class="jargon-card">
+        <div class="jargon-badge">📌 TERM 3</div>
+        <div class="jargon-word">Small Finance Bank (SFB)</div>
+        <div class="jargon-plain" data-key="j3-plain">
+          <span class="hl">छोटा वित्त बैंक</span> — RBI लाइसेंस्ड, ज़्यादा ब्याज।
+        </div>
+      </div>
+
+      <div class="jargon-card">
+        <div class="jargon-badge">📌 TERM 4</div>
+        <div class="jargon-word">DICGC Insurance</div>
+        <div class="jargon-plain" data-key="j4-plain">
+          <span class="hl">सरकारी जमा बीमा</span> — ₹5 लाख तक की गारंटी।
+        </div>
+      </div>
+
+      <div class="jargon-card">
+        <div class="jargon-badge">📌 TERM 5</div>
+        <div class="jargon-word">Cumulative vs Non-Cumulative</div>
+        <div class="jargon-plain" data-key="j5-plain">
+          <span class="hl">Cumulative</span> = अंत में ब्याज। <span class="hl">Non-Cumulative</span> = हर महीने ब्याज।
+        </div>
+      </div>
+
+      <div class="jargon-card">
+        <div class="jargon-badge">📌 TERM 6</div>
+        <div class="jargon-word">TDS — Tax Deducted at Source</div>
+        <div class="jargon-plain" data-key="j6-plain">
+          ₹40,000 से ज़्यादा ब्याज पर टैक्स कटता है।
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHY CHOOSE FD ═══════════ -->
+<section id="whyfd" class="whyfd-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="whyfd-tag">FD vs अन्य निवेश</div>
+    <h2 class="section-title" data-key="whyfd-title">Fixed Deposit क्यों चुनें?</h2>
+    <p class="section-desc" data-key="whyfd-desc">FD की तुलना शेयर बाज़ार, म्यूचुअल फंड और सेविंग अकाउंट से करें।</p>
+
+    <div class="compare-grid">
+
+      <!-- FD Card (Featured) -->
+      <div class="compare-card featured">
+        <div class="compare-ribbon" data-key="whyfd-best">⭐ सबसे सुरक्षित</div>
+        <div class="compare-icon">🏦</div>
+        <div class="compare-name">Fixed Deposit</div>
+        <div class="compare-return">6 – 8% <small>p.a.</small></div>
+        <ul class="compare-pros">
+          <li data-key="whyfd-fd1">✅ DICGC बीमा — ₹5 लाख तक सुरक्षित</li>
+          <li data-key="whyfd-fd2">✅ गारंटीड रिटर्न — कोई जोखिम नहीं</li>
+          <li data-key="whyfd-fd3">✅ Senior Citizens को 0.5% अतिरिक्त</li>
+        </ul>
+        <div class="risk-indicator">
+          <span class="risk-label" data-key="whyfd-risk">जोखिम</span>
+          <div class="risk-dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </div>
+
+      <!-- Stocks -->
+      <div class="compare-card">
+        <div class="compare-icon">📈</div>
+        <div class="compare-name" data-key="whyfd-stocks">शेयर बाज़ार</div>
+        <div class="compare-return">12 – 15%* <small>p.a.</small></div>
+        <ul class="compare-pros">
+          <li data-key="whyfd-st1">⚠️ बाज़ार में उतार-चढ़ाव</li>
+          <li data-key="whyfd-st2">❌ कोई गारंटी नहीं — नुकसान संभव</li>
+          <li data-key="whyfd-st3">📚 बहुत ज्ञान और अनुभव चाहिए</li>
+        </ul>
+        <div class="risk-indicator">
+          <span class="risk-label" data-key="whyfd-risk">जोखिम</span>
+          <div class="risk-dots danger"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+        </div>
+      </div>
+
+      <!-- Mutual Funds -->
+      <div class="compare-card">
+        <div class="compare-icon">📊</div>
+        <div class="compare-name" data-key="whyfd-mf">म्यूचुअल फंड</div>
+        <div class="compare-return">10 – 12%* <small>p.a.</small></div>
+        <ul class="compare-pros">
+          <li data-key="whyfd-mf1">⚠️ रिटर्न बाज़ार पर निर्भर</li>
+          <li data-key="whyfd-mf2">❌ रिटर्न फिक्स नहीं होता</li>
+          <li data-key="whyfd-mf3">📅 लंबी अवधि में बेहतर</li>
+        </ul>
+        <div class="risk-indicator">
+          <span class="risk-label" data-key="whyfd-risk">जोखिम</span>
+          <div class="risk-dots warn"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </div>
+
+      <!-- Gold -->
+      <div class="compare-card">
+        <div class="compare-icon">🥇</div>
+        <div class="compare-name" data-key="whyfd-gold">सोना (Gold)</div>
+        <div class="compare-return">8 – 12%* <small>p.a.</small></div>
+        <ul class="compare-pros">
+          <li data-key="whyfd-g1">⚠️ कीमत में उतार-चढ़ाव</li>
+          <li data-key="whyfd-g2">❌ कोई ब्याज / डिविडेंड नहीं</li>
+          <li data-key="whyfd-g3">🔒 फिज़िकल सोने में चोरी का जोखिम</li>
+        </ul>
+        <div class="risk-indicator">
+          <span class="risk-label" data-key="whyfd-risk">जोखिम</span>
+          <div class="risk-dots warn"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="compare-note" data-key="whyfd-note">* शेयर और म्यूचुअल फंड के रिटर्न बाज़ार पर निर्भर हैं। पिछला प्रदर्शन भविष्य की गारंटी नहीं।</p>
+  </div>
+</section>
+
+<!-- ═══════════ BOOKING STEPS ═══════════ -->
+<section id="booking" class="booking-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="booking-tag">बुकिंग गाइड</div>
+    <h2 class="section-title" data-key="booking-title">FD बुक करना — बस 5 आसान कदम</h2>
+
+    <div class="steps-flow">
+      <div class="step-card active">
+        <div class="step-num">1</div>
+        <div class="step-title" data-key="s1-title">बैंक चुनें</div>
+        <div class="step-desc"  data-key="s1-desc">ब्याज दर और सुरक्षा देखकर बैंक तय करें।</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title" data-key="s2-title">राशि तय करें</div>
+        <div class="step-desc"  data-key="s2-desc">न्यूनतम ₹1,000। ₹5 लाख से ज़्यादा को बांटें।</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title" data-key="s3-title">अवधि चुनें</div>
+        <div class="step-desc"  data-key="s3-desc">7 दिन से 10 साल। 1–3 साल पर सबसे अच्छा रेट।</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title" data-key="s4-title">KYC पूरा करें</div>
+        <div class="step-desc"  data-key="s4-desc">आधार + PAN + पासबुक। ऑनलाइन Video KYC भी।</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-title" data-key="s5-title">FD रसीद पाएं</div>
+        <div class="step-desc"  data-key="s5-desc">Certificate संभालें। Maturity तारीख नोट करें।</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-primary booking-sim-cta" onclick="openBookingModal()" data-key="booking-cta">🚀 Start Guided Booking →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CALCULATOR ═══════════ -->
+<section id="calculator" class="calc-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="calc-tag">FD कैलकुलेटर</div>
+    <h2 class="section-title" data-key="calc-title">अपना रिटर्न अभी जानें</h2>
+
+    <div class="calc-grid">
+      <!-- Inputs -->
+      <div class="calc-form">
+        <div class="form-group">
+          <label class="form-label" data-key="calc-principal">जमा राशि (₹)</label>
+          <div class="range-wrap">
+            <input type="range" id="principal" min="10000" max="1000000" value="100000" step="5000" oninput="updateCalc()"/>
+            <div class="range-labels">
+              <span>₹10K</span>
+              <span class="range-val" id="principalVal">₹1,00,000</span>
+              <span>₹10L</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-key="calc-rate">ब्याज दर (%)</label>
+          <div class="range-wrap">
+            <input type="range" id="rate" min="4" max="10" value="8.5" step="0.25" oninput="updateCalc()"/>
+            <div class="range-labels">
+              <span>4%</span>
+              <span class="range-val" id="rateVal">8.50%</span>
+              <span>10%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-key="calc-tenure">अवधि (महीने)</label>
+          <div class="range-wrap">
+            <input type="range" id="tenure" min="3" max="120" value="12" step="3" oninput="updateCalc()"/>
+            <div class="range-labels">
+              <span>3M</span>
+              <span class="range-val" id="tenureVal">12M</span>
+              <span>10Y</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-key="calc-type">ब्याज का प्रकार</label>
+          <select class="form-select" id="compType" onchange="updateCalc()">
+            <option value="compound" data-key="opt-compound">Cumulative (चक्रवृद्धि)</option>
+            <option value="simple"   data-key="opt-simple">Non-Cumulative (साधारण)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="calc-result">
+        <div class="result-label"    data-key="res-label">परिपक्वता राशि</div>
+        <div class="result-amount"   id="maturityAmt">₹1,08,839</div>
+        <div class="result-interest" id="interestEarned">+ ₹8,839 ब्याज कमाया</div>
+
+        <div class="result-breakdown">
+          <div class="result-item">
+            <div class="result-item-label" data-key="res-principal">मूल राशि</div>
+            <div class="result-item-val"   id="principalDisp">₹1,00,000</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label" data-key="res-interest">कुल ब्याज</div>
+            <div class="result-item-val"   id="interestDisp" style="color:var(--teal)">₹8,839</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label" data-key="res-tenure">अवधि</div>
+            <div class="result-item-val"   id="tenureDisp">12 महीने</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label" data-key="res-rate">वार्षिक दर</div>
+            <div class="result-item-val"   id="rateDisp" style="color:var(--saffron)">8.50%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <button class="btn-secondary download-btn" onclick="downloadCalcResult()" data-key="calc-download">📥 Download Result</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BANKS TABLE ═══════════ -->
+<section id="banks" class="banks-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="banks-tag">FD रेट्स — तुलना</div>
+    <h2 class="section-title" data-key="banks-title">प्रमुख बैंकों की FD ब्याज दरें</h2>
+    <div class="last-updated" data-key="banks-updated">📅 Rates as of April 2026 — rates may change</div>
+
+    <div class="banks-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="th-bank">बैंक</th>
+            <th data-key="th-1yr">1 साल दर</th>
+            <th data-key="th-3yr">3 साल दर</th>
+            <th data-key="th-min">न्यूनतम राशि</th>
+            <th data-key="th-safety">सुरक्षा</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SBI (State Bank of India)</strong></td>
+            <td><span class="badge-rate">6.80%</span> <span class="badge-best" data-key="badge-best">सबसे भरोसेमंद</span></td>
+            <td><span class="badge-rate">6.75%</span></td>
+            <td>₹1,000</td>
+            <td><span class="badge-safe">DICGC ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>HDFC Bank</strong></td>
+            <td><span class="badge-rate">7.10%</span></td>
+            <td><span class="badge-rate">7.25%</span></td>
+            <td>₹5,000</td>
+            <td><span class="badge-safe">DICGC ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>ICICI Bank</strong></td>
+            <td><span class="badge-rate">6.90%</span></td>
+            <td><span class="badge-rate">7.00%</span></td>
+            <td>₹10,000</td>
+            <td><span class="badge-safe">DICGC ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Punjab National Bank (PNB)</strong></td>
+            <td><span class="badge-rate">7.00%</span></td>
+            <td><span class="badge-rate">6.75%</span></td>
+            <td>₹1,000</td>
+            <td><span class="badge-safe">DICGC ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bank of Baroda</strong></td>
+            <td><span class="badge-rate">6.85%</span></td>
+            <td><span class="badge-rate">7.05%</span></td>
+            <td>₹1,000</td>
+            <td><span class="badge-safe">DICGC ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Axis Bank</strong></td>
+            <td><span class="badge-rate">7.00%</span></td>
+            <td><span class="badge-rate">7.10%</span></td>
+            <td>₹5,000</td>
+            <td><span class="badge-safe">DICGC ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Post Office Time Deposit</strong></td>
+            <td><span class="badge-rate">6.90%</span></td>
+            <td><span class="badge-rate">7.10%</span></td>
+            <td>₹1,000</td>
+            <td><span class="badge-govt">Govt ✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TIPS ═══════════ -->
+<section class="tips-section" id="tips">
+  <div class="section-inner">
+    <div class="section-tag" data-key="tips-tag">स्मार्ट निवेश टिप्स</div>
+    <h2 class="section-title" data-key="tips-title">FD में पैसा लगाने से पहले ये जानें</h2>
+    <p class="tips-quote" data-key="tips-quote">"Paise samajhna mushkil nahi, bas sahi tarike se samjhana aana chahiye"</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-emoji">🏦</span>
+        <div class="tip-title" data-key="t1-title">₹5 लाख से ज़्यादा मत रखें एक बैंक में</div>
+        <div class="tip-text"  data-key="t1-text">DICGC बीमा सिर्फ ₹5 लाख तक है।</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-emoji">📅</span>
+        <div class="tip-title" data-key="t2-title">Laddering Strategy आजमाएं</div>
+        <div class="tip-text"  data-key="t2-text">पैसे को अलग-अलग अवधि में बांटें।</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-emoji">📄</span>
+        <div class="tip-title" data-key="t3-title">Form 15G/15H ज़रूर भरें</div>
+        <div class="tip-text"  data-key="t3-text">सालाना आय टैक्स सीमा से कम हो तो TDS बचाएं।</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-emoji">👴</span>
+        <div class="tip-title" data-key="t4-title">Senior Citizens को 0.5% ज़्यादा</div>
+        <div class="tip-text"  data-key="t4-text">60 साल से ज़्यादा वालों को extra ब्याज।</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-emoji">🔄</span>
+        <div class="tip-title" data-key="t5-title">Auto-Renewal सावधानी से चुनें</div>
+        <div class="tip-text"  data-key="t5-text">Maturity पर manually जांचें — रेट कम हो सकता है।</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-emoji">🏛️</span>
+        <div class="tip-title" data-key="t6-title">Post Office FD भी एक विकल्प है</div>
+        <div class="tip-text"  data-key="t6-text">सरकारी गारंटी के साथ — DICGC से भी ज़्यादा सुरक्षित।</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" class="faq-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="faq-tag">अक्सर पूछे जाने वाले सवाल</div>
+    <h2 class="section-title" data-key="faq-title">आपके सवाल — हमारे जवाब</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span data-key="faq1-q">FD में न्यूनतम कितना जमा कर सकते हैं?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a" data-key="faq1-a">अधिकांश बैंकों में न्यूनतम ₹1,000 से FD खोल सकते हैं। कुछ बैंक ₹5,000 या ₹10,000 से शुरू करते हैं।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span data-key="faq2-q">क्या FD को समय से पहले तोड़ सकते हैं?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a" data-key="faq2-a">हाँ, लेकिन समय से पहले तोड़ने पर 0.5–1% पेनल्टी लगती है और ब्याज दर कम हो जाती है। Tax Saver FD में 5 साल का lock-in होता है।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span data-key="faq3-q">FD पर TDS कब कटता है?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a" data-key="faq3-a">एक साल में ₹40,000 से ज़्यादा ब्याज होने पर बैंक TDS काटता है (Senior Citizens के लिए ₹50,000)। Form 15G/15H भरकर बचा सकते हैं।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span data-key="faq4-q">Senior Citizens को कितना अतिरिक्त ब्याज मिलता है?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a" data-key="faq4-a">60 साल से ज़्यादा उम्र वालों को लगभग सभी बैंकों में 0.25–0.50% अतिरिक्त ब्याज मिलता है। कई बैंकों में Senior Citizens को 7.5% तक ब्याज मिल सकता है!</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span data-key="faq5-q">DICGC बीमा क्या है?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a" data-key="faq5-a">DICGC सरकारी जमा बीमा है। अगर बैंक डूब जाए तो भी आपके ₹5 लाख तक वापस मिलते हैं। SBI, HDFC, ICICI — सभी बैंकों पर लागू।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span data-key="faq6-q">Cumulative और Non-Cumulative FD में क्या अंतर है?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a" data-key="faq6-a">Cumulative FD में ब्याज अंत में मिलता है (ज़्यादा फायदा)। Non-Cumulative में ब्याज हर महीने/तिमाही मिलता है — मासिक आय के लिए अच्छा।</div>
+      </div>
+    </div>
+
+    <div class="faq-ai-cta">
+      <p data-key="faq-more">और कोई सवाल है? हमारे AI सहायक से पूछें!</p>
+      <button class="btn-ai-ask" onclick="toggleAiFab()" data-key="faq-ask-ai">🤖 AI Assistant से पूछें</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FD MATURITY TRACKER ═══════════ -->
+<section id="tracker" class="tracker-section">
+  <div class="section-inner">
+    <div class="section-tag" data-key="track-tag">📅 FD Tracker</div>
+    <h2 class="section-title" data-key="track-title">Track Your FD</h2>
+    <p class="section-desc" data-key="track-desc">Enter your FD details — we'll show how many days remain and how much interest you've earned.</p>
+
+    <div class="tracker-form">
+      <div class="tracker-inputs">
+        <div class="tracker-field">
+          <label data-key="track-amt">Deposit Amount (₹)</label>
+          <input type="number" id="trackAmt" value="100000" min="1000"/>
+        </div>
+        <div class="tracker-field">
+          <label data-key="track-rate">Interest Rate (% p.a.)</label>
+          <input type="number" id="trackRate" value="7.25" step="0.1" min="1" max="15"/>
+        </div>
+        <div class="tracker-field">
+          <label data-key="track-start">Start Date</label>
+          <input type="date" id="trackStart"/>
+        </div>
+        <div class="tracker-field">
+          <label data-key="track-end">Maturity Date</label>
+          <input type="date" id="trackEnd"/>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="trackFD()" data-key="track-btn">📊 Track Now</button>
+    </div>
+
+    <div class="tracker-result" id="trackerResult" style="display:none">
+      <div class="tracker-progress-bar">
+        <div class="tracker-progress-fill" id="trackFill"></div>
+        <div class="tracker-progress-label" id="trackPercent">0%</div>
+      </div>
+      <div class="tracker-stats">
+        <div class="tracker-stat"><div class="tracker-stat-label" data-key="track-elapsed">Days Elapsed</div><div class="tracker-stat-val" id="trackElapsed"></div></div>
+        <div class="tracker-stat"><div class="tracker-stat-label" data-key="track-remaining">Days Remaining</div><div class="tracker-stat-val" id="trackRemaining"></div></div>
+        <div class="tracker-stat"><div class="tracker-stat-label" data-key="track-earned">Earned So Far</div><div class="tracker-stat-val earned" id="trackEarned"></div></div>
+        <div class="tracker-stat"><div class="tracker-stat-label" data-key="track-total">Total at Maturity</div><div class="tracker-stat-val" id="trackTotal"></div></div>
+      </div>
+      <button class="btn-secondary" onclick="alert('✅ Reminder set! (Mock)')" data-key="track-remind">🔔 Set Maturity Reminder</button>
+    </div>
+  </div>
+</section>
+
+<div class="booking-modal-overlay" id="bookingModal" style="display:none">
+  <div class="booking-modal">
+    <button class="booking-modal-close" onclick="closeBookingModal()">✕</button>
+    <div class="booking-modal-progress">
+      <span class="bm-dot active" id="bmDot1">1</span>
+      <span class="bm-line"></span>
+      <span class="bm-dot" id="bmDot2">2</span>
+      <span class="bm-line"></span>
+      <span class="bm-dot" id="bmDot3">3</span>
+      <span class="bm-line"></span>
+      <span class="bm-dot" id="bmDot4">4</span>
+      <span class="bm-line"></span>
+      <span class="bm-dot" id="bmDot5">5</span>
+    </div>
+    <div class="bm-steps-container" id="bmSteps">
+      <!-- Step 1: Bank -->
+      <div class="bm-step active" id="bmStep1">
+        <h3 data-key="bm-s1">🏦 Step 1: Choose Your Bank</h3>
+        <select id="bmBank" class="bm-select">
+          <option value="SBI">SBI (State Bank of India) — 6.80%</option>
+          <option value="HDFC">HDFC Bank — 7.10%</option>
+          <option value="ICICI">ICICI Bank — 6.90%</option>
+          <option value="PNB">Punjab National Bank — 7.00%</option>
+          <option value="BOB">Bank of Baroda — 6.85%</option>
+          <option value="Axis">Axis Bank — 7.00%</option>
+          <option value="Post">Post Office — 6.90%</option>
+        </select>
+      </div>
+      <!-- Step 2: Amount -->
+      <div class="bm-step" id="bmStep2">
+        <h3 data-key="bm-s2">💰 Step 2: Enter Amount</h3>
+        <input type="number" id="bmAmt" class="bm-input" value="100000" min="1000" oninput="checkDICGC()"/>
+        <div class="bm-dicgc-warn" id="bmDicgcWarn" style="display:none" data-key="bm-dicgc">⚠️ Over ₹5 lakh! Split across banks for DICGC insurance coverage.</div>
+      </div>
+      <!-- Step 3: Tenure -->
+      <div class="bm-step" id="bmStep3">
+        <h3 data-key="bm-s3">📅 Step 3: Select Tenure</h3>
+        <select id="bmTenure" class="bm-select" onchange="updateBmPreview()">
+          <option value="6">6 Months</option>
+          <option value="12" selected>12 Months (1 Year)</option>
+          <option value="24">24 Months (2 Years)</option>
+          <option value="36">36 Months (3 Years)</option>
+          <option value="60">60 Months (5 Years)</option>
+        </select>
+        <div class="bm-preview" id="bmPreview" data-key="bm-preview">Estimated Returns: Calculating...</div>
+      </div>
+      <!-- Step 4: KYC -->
+      <div class="bm-step" id="bmStep4">
+        <h3 data-key="bm-s4">📋 Step 4: KYC Checklist</h3>
+        <label class="bm-check"><input type="checkbox" id="bmKyc1"/> <span data-key="bm-kyc1">Aadhaar Card ready</span></label>
+        <label class="bm-check"><input type="checkbox" id="bmKyc2"/> <span data-key="bm-kyc2">PAN Card ready</span></label>
+        <label class="bm-check"><input type="checkbox" id="bmKyc3"/> <span data-key="bm-kyc3">Bank Passbook / Account</span></label>
+        <label class="bm-check"><input type="checkbox" id="bmKyc4"/> <span data-key="bm-kyc4">Mobile Number (OTP)</span></label>
+      </div>
+      <!-- Step 5: Summary -->
+      <div class="bm-step" id="bmStep5">
+        <h3 data-key="bm-s5">🎉 Congratulations! Your FD is ready!</h3>
+        <div class="bm-summary" id="bmSummary"></div>
+        <div class="bm-confetti" id="bmConfetti"></div>
+      </div>
+    </div>
+    <div class="bm-nav">
+      <button class="btn-secondary" id="bmPrev" onclick="bmNavigate(-1)" style="visibility:hidden" data-key="bm-prev">← Back</button>
+      <button class="btn-primary" id="bmNext" onclick="bmNavigate(1)" data-key="bm-next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">FD <span>Advisor</span></div>
+
+    <div class="footer-langs">
+      <button class="footer-lang-chip" onclick="selectLang('en')">🌐 English</button>
+      <button class="footer-lang-chip" onclick="selectLang('hi')">🇮🇳 हिन्दी</button>
+      <button class="footer-lang-chip" onclick="selectLang('bn')">🌺 বাংলা</button>
+      <button class="footer-lang-chip" onclick="selectLang('bh')">🏵️ भोजपुरी</button>
+    </div>
+
+    <p class="footer-desc" data-key="footer-desc">
+      My Mission : "A Simple FD advisor built for you in your language at your pace with guidance that feels Human"
+    </p>
+
+    <div class="footer-links">
+      <a href="#jargon"       data-key="nav-jargon">जार्गन समझें</a>
+      <a href="#whyfd"        data-key="nav-whyfd">FD क्यों?</a>
+      <a href="#calculator"   data-key="nav-calc">कैलकुलेटर</a>
+      <a href="#banks"        data-key="nav-banks">बैंक दरें</a>
+
+      <a href="#faq"          data-key="nav-faq">FAQ</a>
+    </div>
+
+    <div class="footer-bottom" data-key="footer-disclaimer">
+      © 2026 FD Advisor। यह वेबसाइट वित्तीय जानकारी के लिए है, निवेश सलाह नहीं।
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
